@@ -683,3 +683,84 @@ body {
     grid-template-columns: minmax(0, 680px);
   }
 }
+
+/* =========================================================
+   EFEK PERPINDAHAN ALA AVENGED SEVENFOLD (PC & MOBILE)
+   ========================================================= */
+
+/* Tema Latar Ivory / Kertas Kasar untuk Bagian Bergantian */
+.theme-ivory {
+  background-color: #ebe3d5;
+  color: #0a0a0a;
+  position: relative;
+}
+
+.theme-ivory .section-title {
+  color: #0a0a0a;
+}
+
+.theme-ivory .manifesto-lead p {
+  color: #0a0a0a;
+}
+
+.theme-ivory .manifesto-body p {
+  color: #36363a;
+}
+
+.theme-ivory .manifesto-stats {
+  border-top-color: rgba(10, 10, 10, 0.2);
+}
+
+.theme-ivory .stat-val {
+  color: #0a0a0a;
+}
+
+/* Tirai Sapuan Kuas Tinta Vertikal (Scroll-Linked) */
+.ink-wipe-divider {
+  position: relative;
+  width: 100%;
+  height: clamp(140px, 22vw, 260px);
+  margin-top: calc(clamp(140px, 22vw, 260px) * -0.78);
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.ink-wipe-divider svg {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  transform: scaleY(var(--wipe-scale, 0.65)) translateY(var(--wipe-shift, 18%));
+  will-change: transform;
+}
+
+/* Warna Kuas Mengikuti Section Tujuan */
+.ink-wipe-divider.to-ivory svg path {
+  fill: #ebe3d5;
+}
+
+.ink-wipe-divider.to-dark svg path {
+  fill: #050505;
+}
+
+/* Efek Muncul Blur-ke-Tajam Saat Di-Scroll */
+.ink-reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s ease,
+    filter 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter, transform;
+}
+
+.ink-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
