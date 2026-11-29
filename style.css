@@ -727,24 +727,43 @@ body {
   line-height: 0;
 }
 
-.ink-wipe-divider svg {
+/* Tumpahan Tinta Cair (Scroll-Linked Liquid Spill) */
+.ink-spill-divider {
+  position: relative;
+  width: 100%;
+  height: clamp(130px, 20vw, 240px);
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.ink-spill-divider svg {
   position: absolute;
-  bottom: -2px;
+  top: -2px;
   left: 0;
   width: 100%;
   height: 100%;
-  transform-origin: bottom center;
-  transform: scaleY(var(--wipe-scale, 0.65)) translateY(var(--wipe-shift, 18%));
+  transform-origin: top center;
+  transform: scaleY(var(--drip-scale, 0.72));
   will-change: transform;
 }
 
-/* Warna Kuas Mengikuti Section Tujuan */
-.ink-wipe-divider.to-ivory svg path {
-  fill: #ebe3d5;
+/* Latar Tujuan & Warna Tinta yang Menetes */
+.ink-spill-divider.spill-to-ivory {
+  background-color: #ebe3d5;
 }
 
-.ink-wipe-divider.to-dark svg path {
+.ink-spill-divider.spill-to-ivory svg path {
   fill: #050505;
+}
+
+.ink-spill-divider.spill-to-dark {
+  background-color: #050505;
+}
+
+.ink-spill-divider.spill-to-dark svg path {
+  fill: #ebe3d5;
 }
 
 /* Efek Muncul Blur-ke-Tajam Saat Di-Scroll */
