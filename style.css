@@ -825,3 +825,11 @@ body {
 .theme-ivory .release-title {
   color: var(--text-primary);
 }
+
+/* Perbaikan Warna Judul EP & Lagu di Latar Ivory */
+.theme-ivory .ep-header,
+.theme-ivory .release-card,
+.theme-ivory .ep-title,
+.theme-ivory .release-title {
+  color: #f4f4f5 !important;
+}
