@@ -101,23 +101,23 @@ loadEvents();
 // =========================================================
 // 4. ANIMASI SAPUAN TINTA & BLUR-TO-SHARP SAAT SCROLL
 // =========================================================
-const wipeDividers = document.querySelectorAll(".ink-wipe-divider");
+// =========================================================
+// 4. ANIMASI TUMPAHAN TINTA CAIR & BLUR-TO-SHARP SAAT SCROLL
+// =========================================================
+const spillDividers = document.querySelectorAll(".ink-spill-divider");
 
-function updateInkWipes() {
+function updateInkSpills() {
   const viewportH = window.innerHeight;
 
-  wipeDividers.forEach((divider) => {
+  spillDividers.forEach((divider) => {
     const rect = divider.getBoundingClientRect();
-    // Hitung progres posisi tirai kuas di layar (0 = baru masuk bawah, 1 = naik ke atas)
-    const rawProgress = (viewportH - rect.top) / (viewportH * 0.85);
+    // Hitung progres posisi tumpahan tinta saat masuk ke layar
+    const rawProgress = (viewportH - rect.top) / (viewportH * 0.9);
     const progress = Math.max(0, Math.min(1, rawProgress));
 
-    // Kuas memanjang & menyapu naik seiring gerakan scroll
-    const scaleY = 0.45 + progress * 0.75;
-    const shiftY = (1 - progress) * 28;
-
-    divider.style.setProperty("--wipe-scale", scaleY.toFixed(3));
-    divider.style.setProperty("--wipe-shift", `${shiftY.toFixed(1)}%`);
+    // Tetesan tinta cair memanjang perlahan dari 0.58x hingga 1.05x
+    const scaleY = 0.58 + progress * 0.47;
+    divider.style.setProperty("--drip-scale", scaleY.toFixed(3));
   });
 }
 
@@ -127,7 +127,7 @@ window.addEventListener(
   () => {
     if (!isTicking) {
       window.requestAnimationFrame(() => {
-        updateInkWipes();
+        updateInkSpills();
         isTicking = false;
       });
       isTicking = true;
@@ -136,8 +136,8 @@ window.addEventListener(
   { passive: true }
 );
 
-window.addEventListener("resize", updateInkWipes);
-updateInkWipes();
+window.addEventListener("resize", updateInkSpills);
+updateInkSpills();
 
 // Efek Blur-ke-Tajam otomatis untuk setiap kartu & judul section
 const revealTargets = document.querySelectorAll(
