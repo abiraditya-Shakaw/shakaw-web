@@ -97,3 +97,64 @@ async function loadEvents() {
 }
 
 loadEvents();
+
+// =========================================================
+// 4. ANIMASI SAPUAN TINTA & BLUR-TO-SHARP SAAT SCROLL
+// =========================================================
+const wipeDividers = document.querySelectorAll(".ink-wipe-divider");
+
+function updateInkWipes() {
+  const viewportH = window.innerHeight;
+
+  wipeDividers.forEach((divider) => {
+    const rect = divider.getBoundingClientRect();
+    // Hitung progres posisi tirai kuas di layar (0 = baru masuk bawah, 1 = naik ke atas)
+    const rawProgress = (viewportH - rect.top) / (viewportH * 0.85);
+    const progress = Math.max(0, Math.min(1, rawProgress));
+
+    // Kuas memanjang & menyapu naik seiring gerakan scroll
+    const scaleY = 0.45 + progress * 0.75;
+    const shiftY = (1 - progress) * 28;
+
+    divider.style.setProperty("--wipe-scale", scaleY.toFixed(3));
+    divider.style.setProperty("--wipe-shift", `${shiftY.toFixed(1)}%`);
+  });
+}
+
+let isTicking = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!isTicking) {
+      window.requestAnimationFrame(() => {
+        updateInkWipes();
+        isTicking = false;
+      });
+      isTicking = true;
+    }
+  },
+  { passive: true }
+);
+
+window.addEventListener("resize", updateInkWipes);
+updateInkWipes();
+
+// Efek Blur-ke-Tajam otomatis untuk setiap kartu & judul section
+const revealTargets = document.querySelectorAll(
+  ".section-header, .manifesto-lead, .manifesto-body, .member-card, .ep-header, .release-card"
+);
+
+revealTargets.forEach((el) => el.classList.add("ink-reveal"));
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+revealTargets.forEach((el) => revealObserver.observe(el));
