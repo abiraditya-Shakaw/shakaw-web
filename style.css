@@ -809,8 +809,9 @@ body {
 /* Penyesuaian saat dibuka di layar PC / Tablet */
 @media (min-width: 769px) {
   .hero-watermark {
-    max-width: 480px;
+    display: none;
   }
+}
 
   .hero-watermark img {
     opacity: 0.22;
