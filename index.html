@@ -50,6 +50,21 @@
     </video>
     <div class="hero-vignette"></div>
 
+    <!-- Pemutar Lagu Halaman Utama -->
+    <audio id="hero-audio" preload="metadata" loop>
+      <source src="assets/kisah-kelam.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="hero-audio-bar">
+      <button type="button" id="hero-audio-btn" class="audio-toggle-btn" aria-label="Putar Lagu SHAKAW">
+        <span class="audio-icon" id="hero-audio-icon">▶</span>
+        <span class="audio-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="audio-label" id="hero-audio-label">PUTAR: KISAH KELAM</span>
+      </button>
+    </div>
+    
     <!-- Watermark Logo SHAKAW Samar di Halaman Utama -->
     <div class="hero-watermark" aria-hidden="true">
       <img src="assets/SHKW LOGO.PNG" alt="SHAKAW" />
