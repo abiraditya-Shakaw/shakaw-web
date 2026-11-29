@@ -833,3 +833,84 @@ body {
 .theme-ivory .release-title {
   color: #f4f4f5 !important;
 }
+
+/* =========================================================
+   PEMUTAR LAGU MINIMALIS DI HALAMAN UTAMA (HERO)
+   ========================================================= */
+.hero-audio-bar {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: max-content;
+  max-width: 90vw;
+}
+
+@media (min-width: 769px) {
+  .hero-audio-bar {
+    left: 40px;
+    bottom: 36px;
+    transform: none;
+  }
+}
+
+.audio-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #333333;
+  color: #f4f4f5;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.audio-toggle-btn:hover,
+.audio-toggle-btn.is-playing {
+  border-color: var(--accent);
+  background: rgba(20, 5, 5, 0.92);
+}
+
+.audio-icon {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+/* Animasi Equalizer 3 Batang */
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.audio-bars span {
+  width: 2px;
+  height: 4px;
+  background-color: var(--accent);
+  transition: height 0.2s ease;
+}
+
+.audio-toggle-btn.is-playing .audio-bars span:nth-child(1) {
+  animation: eqBar 0.6s infinite alternate;
+}
+
+.audio-toggle-btn.is-playing .audio-bars span:nth-child(2) {
+  animation: eqBar 0.45s infinite alternate 0.2s;
+}
+
+.audio-toggle-btn.is-playing .audio-bars span:nth-child(3) {
+  animation: eqBar 0.7s infinite alternate 0.1s;
+}
+
+@keyframes eqBar {
+  0% { height: 3px; }
+  100% { height: 12px; }
+}
