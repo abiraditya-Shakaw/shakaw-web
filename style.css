@@ -783,3 +783,36 @@ body {
   filter: blur(0);
   transform: translateY(0);
 }
+
+/* Watermark Logo Samar di Halaman Utama (Hero) */
+.hero-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  width: 76vw;
+  max-width: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-watermark img {
+  width: 100%;
+  height: auto;
+  opacity: 0.28;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.9));
+}
+
+/* Penyesuaian saat dibuka di layar PC / Tablet */
+@media (min-width: 769px) {
+  .hero-watermark {
+    max-width: 480px;
+  }
+
+  .hero-watermark img {
+    opacity: 0.22;
+  }
+}
