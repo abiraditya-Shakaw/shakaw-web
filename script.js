@@ -158,3 +158,30 @@ const revealObserver = new IntersectionObserver(
 );
 
 revealTargets.forEach((el) => revealObserver.observe(el));
+
+// =========================================================
+// 5. KONTROL PEMUTAR LAGU HALAMAN UTAMA (HERO AUDIO)
+// =========================================================
+const heroAudio = document.getElementById("hero-audio");
+const heroAudioBtn = document.getElementById("hero-audio-btn");
+const heroAudioIcon = document.getElementById("hero-audio-icon");
+const heroAudioLabel = document.getElementById("hero-audio-label");
+
+if (heroAudio && heroAudioBtn) {
+  heroAudioBtn.addEventListener("click", () => {
+    if (heroAudio.paused) {
+      heroAudio.play().then(() => {
+        heroAudioBtn.classList.add("is-playing");
+        heroAudioIcon.textContent = "❚❚";
+        heroAudioLabel.textContent = "JEDA: KISAH KELAM";
+      }).catch(() => {
+        heroAudioLabel.textContent = "FILE AUDIO BELUM ADA";
+      });
+    } else {
+      heroAudio.pause();
+      heroAudioBtn.classList.remove("is-playing");
+      heroAudioIcon.textContent = "▶";
+      heroAudioLabel.textContent = "PUTAR: KISAH KELAM";
+    }
+  });
+}
