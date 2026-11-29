@@ -784,7 +784,7 @@ body {
   transform: translateY(0);
 }
 
-/* Watermark Logo Samar di Halaman Utama (Hero) */
+/* Watermark Logo Samar (Muncul di HP saja) */
 .hero-watermark {
   position: absolute;
   top: 50%;
@@ -806,13 +806,12 @@ body {
   filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.9));
 }
 
-/* Penyesuaian saat dibuka di layar PC / Tablet */
+/* Sembunyikan logo tengah saat dibuka di PC / layar lebar */
 @media (min-width: 769px) {
   .hero-watermark {
     display: none;
   }
 }
-
   .hero-watermark img {
     opacity: 0.22;
   }
