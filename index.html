@@ -80,6 +80,21 @@
     </div>
   </section>
 
+  <!-- Pemutar Lagu Halaman Utama -->
+    <audio id="hero-audio" preload="metadata" loop>
+      <source src="assets/kisah-kelam.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="hero-audio-bar">
+      <button type="button" id="hero-audio-btn" class="audio-toggle-btn" aria-label="Putar Lagu SHAKAW">
+        <span class="audio-icon" id="hero-audio-icon">▶</span>
+        <span class="audio-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="audio-label" id="hero-audio-label">PUTAR: KISAH KELAM</span>
+      </button>
+    </div>
+  
 <!-- Transisi Tumpahan Tinta Cair: Hitam ke Ivory -->
   <div class="ink-spill-divider spill-to-ivory" aria-hidden="true">
     <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
