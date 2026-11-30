@@ -160,28 +160,85 @@ const revealObserver = new IntersectionObserver(
 revealTargets.forEach((el) => revealObserver.observe(el));
 
 // =========================================================
-// 5. KONTROL PEMUTAR LAGU HALAMAN UTAMA (HERO AUDIO)
+// 5. KONTROL PEMUTAR LAGU HALAMAN UTAMA (SMART AUTOPLAY)
 // =========================================================
 const heroAudio = document.getElementById("hero-audio");
 const heroAudioBtn = document.getElementById("hero-audio-btn");
 const heroAudioIcon = document.getElementById("hero-audio-icon");
 const heroAudioLabel = document.getElementById("hero-audio-label");
 
+let isManuallyPaused = false;
+
+function setPlayingUI() {
+  if (!heroAudioBtn) return;
+  heroAudioBtn.classList.add("is-playing");
+  heroAudioIcon.textContent = "❚❚";
+  heroAudioLabel.textContent = "JEDA: KISAH KELAM";
+}
+
+function setPausedUI(customText) {
+  if (!heroAudioBtn) return;
+  heroAudioBtn.classList.remove("is-playing");
+  heroAudioIcon.textContent = "▶";
+  heroAudioLabel.textContent = customText || "PUTAR: KISAH KELAM";
+}
+
+function removeUnlockListeners() {
+  document.removeEventListener("touchstart", unlockAudioOnFirstTouch);
+  document.removeEventListener("touchend", unlockAudioOnFirstTouch);
+  document.removeEventListener("click", unlockAudioOnFirstTouch);
+  document.removeEventListener("keydown", unlockAudioOnFirstTouch);
+}
+
+function tryAutoPlay() {
+  if (!heroAudio || isManuallyPaused) return;
+  heroAudio
+    .play()
+    .then(() => {
+      setPlayingUI();
+      removeUnlockListeners();
+    })
+    .catch(() => {
+      // Jika diblokir browser, beri tanda halus bahwa sentuhan pertama akan menyalakan lagu
+      setPausedUI("TAP LAYAR // KISAH KELAM");
+    });
+}
+
+function unlockAudioOnFirstTouch() {
+  if (heroAudio && heroAudio.paused && !isManuallyPaused) {
+    tryAutoPlay();
+  }
+}
+
 if (heroAudio && heroAudioBtn) {
-  heroAudioBtn.addEventListener("click", () => {
+  // 1. Coba putar otomatis langsung saat web terbuka
+  window.addEventListener("load", tryAutoPlay);
+  tryAutoPlay();
+
+  // 2. Jika diblokir browser, langsung putar saat layar disentuh di mana saja
+  document.addEventListener("touchstart", unlockAudioOnFirstTouch, { passive: true });
+  document.addEventListener("touchend", unlockAudioOnFirstTouch, { passive: true });
+  document.addEventListener("click", unlockAudioOnFirstTouch);
+  document.addEventListener("keydown", unlockAudioOnFirstTouch);
+
+  // 3. Kontrol tombol manual jika pengunjung ingin menjeda lagu
+  heroAudioBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (heroAudio.paused) {
-      heroAudio.play().then(() => {
-        heroAudioBtn.classList.add("is-playing");
-        heroAudioIcon.textContent = "❚❚";
-        heroAudioLabel.textContent = "JEDA: KISAH KELAM";
-      }).catch(() => {
-        heroAudioLabel.textContent = "FILE AUDIO BELUM ADA";
-      });
+      isManuallyPaused = false;
+      heroAudio
+        .play()
+        .then(() => {
+          setPlayingUI();
+          removeUnlockListeners();
+        })
+        .catch(() => {
+          setPausedUI("FILE AUDIO BELUM ADA");
+        });
     } else {
+      isManuallyPaused = true;
       heroAudio.pause();
-      heroAudioBtn.classList.remove("is-playing");
-      heroAudioIcon.textContent = "▶";
-      heroAudioLabel.textContent = "PUTAR: KISAH KELAM";
+      setPausedUI("PUTAR: KISAH KELAM");
     }
   });
 }
