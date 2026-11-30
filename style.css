@@ -785,20 +785,93 @@ body {
 }
 
 /* Watermark Logo Samar (Muncul di HP saja) */
-.hero-watermark {
+/* =========================================================
+   IDENTITAS UTAMA HERO & PITA BERJALAN (HP & PC)
+   ========================================================= */
+.hero-brand-lockup {
   position: absolute;
-  top: 50%;
+  top: 46%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 3;
-  pointer-events: none;
-  width: 76vw;
-  max-width: 340px;
+  z-index: 10;
+  width: 86vw;
+  max-width: 460px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  gap: 12px;
 }
 
+.hero-main-logo {
+  width: 78%;
+  max-width: 340px;
+  height: auto;
+  opacity: 0.94;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.95));
+}
+
+.hero-identity-tag {
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #f4f4f5;
+  background: rgba(5, 5, 5, 0.72);
+  padding: 6px 14px;
+  border-left: 3px solid var(--accent);
+}
+
+.hero-cta-pill {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  background-color: var(--accent);
+  padding: 10px 18px;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-cta-pill:hover {
+  background-color: #b91c1c;
+  transform: translateY(-2px);
+}
+
+/* Pita Teks Berjalan */
+.shakaw-marquee {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--accent);
+  color: #ffffff;
+  border-top: 1px solid #050505;
+  border-bottom: 1px solid #050505;
+  padding: 9px 0;
+  position: relative;
+  z-index: 14;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: shakawScroll 26s linear infinite;
+}
+
+.marquee-track span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+@keyframes shakawScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 .hero-watermark img {
   width: 100%;
   height: auto;
