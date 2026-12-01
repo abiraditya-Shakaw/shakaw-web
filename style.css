@@ -1210,6 +1210,110 @@ body {
   color: #ffffff;
 }
 
+/* =========================================================
+   ORNAMEN INSTRUMEN & ABSTRAK BERGERAK (AMBIENT ART)
+   ========================================================= */
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.ambient-art {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+  transition: transform 0.15s ease-out;
+}
+
+.ambient-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Warna samar adaptif: gelap di latar ivory, putih/merah di latar hitam */
+.theme-ivory .ambient-art {
+  color: rgba(10, 10, 10, 0.08);
+}
+
+.section:not(.theme-ivory) .ambient-art {
+  color: rgba(220, 38, 38, 0.13);
+}
+
+/* Posisi & Animasi Masing-Masing Ornamen */
+.art-guitar {
+  width: clamp(210px, 32vw, 400px);
+  top: 8%;
+  right: -4%;
+}
+
+.art-guitar svg {
+  animation: ambientFloat 9s ease-in-out infinite alternate;
+}
+
+.art-sticks {
+  width: clamp(200px, 28vw, 350px);
+  bottom: 6%;
+  left: -3%;
+}
+
+.art-sticks svg {
+  animation: ambientFloatReverse 11s ease-in-out infinite alternate;
+}
+
+.art-vinyl {
+  width: clamp(240px, 36vw, 440px);
+  top: 12%;
+  right: -6%;
+}
+
+.art-vinyl svg {
+  animation: slowVinylSpin 28s linear infinite;
+}
+
+.art-skull {
+  width: clamp(190px, 26vw, 330px);
+  top: 10%;
+  right: 2%;
+}
+
+.art-skull svg {
+  animation: ambientFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes ambientFloat {
+  0% {
+    transform: translateY(0px) rotate(-6deg) scale(1);
+  }
+  100% {
+    transform: translateY(-22px) rotate(6deg) scale(1.04);
+  }
+}
+
+@keyframes ambientFloatReverse {
+  0% {
+    transform: translateY(0px) rotate(5deg);
+  }
+  100% {
+    transform: translateY(20px) rotate(-7deg);
+  }
+}
+
+@keyframes slowVinylSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 .member-ig:hover svg {
   transform: scale(1.15);
 }
