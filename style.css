@@ -1182,3 +1182,34 @@ body {
   color: var(--accent) !important;
   transform: translateY(-2px) !important;
 }
+
+/* =========================================================
+   IKON & LINK INSTAGRAM PERSONEL
+   ========================================================= */
+.member-ig {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.member-ig svg {
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.member-ig:hover {
+  color: #ffffff;
+}
+
+.member-ig:hover svg {
+  transform: scale(1.15);
+}
