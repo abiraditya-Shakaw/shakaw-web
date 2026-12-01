@@ -1153,3 +1153,32 @@ body {
     transform: none !important;
   }
 }
+
+/* =========================================================
+   IKON SOSIAL MEDIA & BOOKING DI FOOTER
+   ========================================================= */
+.footer-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 22px !important;
+}
+
+.footer-links a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-muted) !important;
+  transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.footer-links a svg {
+  width: 24px !important;
+  height: 24px !important;
+  fill: currentColor !important;
+  display: block !important;
+}
+
+.footer-links a:hover {
+  color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+}
