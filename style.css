@@ -1211,7 +1211,7 @@ body {
 }
 
 /* =========================================================
-   ORNAMEN ABSTRAK MENCOLOK & DINAMIS (AMBIENT ART)
+   INSTRUMEN MUSIK INTERAKTIF & RAMAI (AMBIENT GEAR)
    ========================================================= */
 .section {
   position: relative;
@@ -1223,91 +1223,117 @@ body {
   z-index: 2;
 }
 
-.ambient-art {
+.ambient-art.gear-item {
   position: absolute;
-  pointer-events: none;
   z-index: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
   will-change: transform;
-  transition: transform 0.12s ease-out;
+  transition: transform 0.14s ease-out;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.ambient-art svg {
+.ambient-art.gear-item svg {
   width: 100%;
   height: auto;
   display: block;
   overflow: visible;
+  transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
-/* Efek pendaran tajam di latar gelap */
-.section:not(.theme-ivory) .ambient-art svg {
-  filter: drop-shadow(0 0 22px rgba(220, 38, 38, 0.35));
+/* Warna Jelas & Terbaca di Latar Ivory maupun Hitam */
+.theme-ivory .ambient-art.gear-item {
+  color: #141414;
 }
 
-/* Ukuran & Posisi Tiap Ornamen Abstrak */
-.art-shard {
-  width: clamp(270px, 42vw, 520px);
+.theme-ivory .ambient-art.gear-item svg {
+  opacity: 0.3;
+}
+
+.section:not(.theme-ivory) .ambient-art.gear-item {
+  color: #f4f4f5;
+}
+
+.section:not(.theme-ivory) .ambient-art.gear-item svg {
+  opacity: 0.28;
+}
+
+/* Menyala Terang Saat Di-Hover atau Disentuh */
+.ambient-art.gear-item:hover svg,
+.ambient-art.gear-item.is-jamming svg {
+  opacity: 0.95 !important;
+  filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.75));
+}
+
+/* Posisi Kanan Atas & Kiri Bawah agar Ramai di HP & PC */
+.pos-right-top {
+  width: clamp(175px, 28vw, 340px);
   top: 4%;
-  right: -6%;
+  right: -3%;
 }
 
-.art-vortex {
-  width: clamp(280px, 44vw, 540px);
-  bottom: 2%;
-  left: -8%;
+.pos-left-bottom {
+  width: clamp(165px, 26vw, 310px);
+  bottom: 3%;
+  left: -3%;
 }
 
-.art-distortion {
-  width: clamp(290px, 46vw, 560px);
-  top: 8%;
-  right: -7%;
-}
-
-.art-slash {
-  width: clamp(260px, 38vw, 460px);
-  top: 6%;
-  right: -2%;
-}
-
-/* Kunci Origin Rotasi & Denyut */
-.spin-cw,
-.spin-ccw,
-.spin-slow,
-.pulse-core {
+/* Gerakan Melayang & Berputar */
+.gear-body,
+.spin-vinyl,
+.spin-reel-left,
+.spin-reel-right {
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.spin-cw {
-  animation: rotateCW 18s linear infinite;
+.float-a {
+  animation: gearFloatA 6s ease-in-out infinite alternate;
 }
 
-.spin-ccw {
-  animation: rotateCCW 14s linear infinite;
+.float-b {
+  animation: gearFloatB 7s ease-in-out infinite alternate;
 }
 
-.spin-slow {
-  animation: rotateCW 32s linear infinite;
+.spin-vinyl {
+  animation: vinylSpin 14s linear infinite;
 }
 
-.pulse-core {
-  animation: abstractPulse 3.6s ease-in-out infinite alternate;
+.spin-reel-left,
+.spin-reel-right {
+  animation: vinylSpin 8s linear infinite;
 }
 
-@keyframes rotateCW {
+/* Animasi Distorsi Bergetar Saat Diklik / Di-Tap */
+.ambient-art.gear-item.is-jamming .gear-body {
+  animation: punkDistortionShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+}
+
+.ambient-art.gear-item.is-jamming .spin-vinyl {
+  animation: vinylSpin 1.2s linear infinite !important;
+}
+
+@keyframes gearFloatA {
+  0% { transform: translateY(0px) rotate(-5deg); }
+  100% { transform: translateY(-16px) rotate(5deg); }
+}
+
+@keyframes gearFloatB {
+  0% { transform: translateY(0px) rotate(4deg); }
+  100% { transform: translateY(15px) rotate(-5deg); }
+}
+
+@keyframes vinylSpin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
-@keyframes rotateCCW {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes abstractPulse {
-  0% {
-    transform: scale(0.92) skewX(-3deg);
-  }
-  100% {
-    transform: scale(1.1) skewX(3deg);
-  }
+@keyframes punkDistortionShake {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.16) rotate(-8deg); }
+  40% { transform: scale(1.18) rotate(8deg); }
+  60% { transform: scale(1.14) rotate(-6deg); }
+  80% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
