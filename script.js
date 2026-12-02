@@ -1,5 +1,5 @@
 // TEMPATKAN URL WEB APP GOOGLE APPS SCRIPT KAMU DI SINI:
-const SHEET_API_URL = "PASTE_URL_WEB_APP_APPS_SCRIPT_DI_SINI";
+const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxkF9yT6ENOrjgWfFJHaZJH-gLW9fwFnNabJd_6JSmyiWZ00f5w0Ul8Lu9oZYSzUf3V/exec";
 
 // 1. Kontrol Menu Navigasi Mobile
 const menuToggle = document.getElementById("menu-toggle");
@@ -33,6 +33,8 @@ lyricButtons.forEach((btn) => {
 const eventsContainer = document.getElementById("events-container");
 
 function renderEvents(events) {
+  if (!eventsContainer) return;
+
   if (!events || events.length === 0) {
     eventsContainer.innerHTML =
       '<div class="loading-state">BELUM ADA JADWAL PANGGUNG TERDEKAT. PANTAU TERUS MEDIA SOSIAL SHAKAW.</div>';
@@ -69,18 +71,10 @@ function renderEvents(events) {
 }
 
 async function loadEvents() {
-  // Jika URL Google Apps Script belum dipasang, tampilkan contoh jadwal pratinjau
-  if (SHEET_API_URL === "PASTE_URL_WEB_APP_APPS_SCRIPT_DI_SINI" || !SHEET_API_URL) {
-    renderEvents([
-      {
-        Tanggal: "20 DES 2026",
-        Nama_Acara: "DISTORTION NIGHT VOL. 4 (CONTOH DATA)",
-        Venue: "GOR Jayabaya",
-        Kota: "Kediri",
-        HTM: "Rp35.000",
-        Link_Tiket: "https://instagram.com"
-      }
-    ]);
+  if (!eventsContainer) return;
+
+  if (!SHEET_API_URL || SHEET_API_URL === "PASTE_URL_WEB_APP_APPS_SCRIPT_DI_SINI") {
+    renderEvents([]);
     return;
   }
 
@@ -99,9 +93,6 @@ async function loadEvents() {
 loadEvents();
 
 // =========================================================
-// 4. ANIMASI SAPUAN TINTA & BLUR-TO-SHARP SAAT SCROLL
-// =========================================================
-// =========================================================
 // 4. ANIMASI TUMPAHAN TINTA CAIR & BLUR-TO-SHARP SAAT SCROLL
 // =========================================================
 const spillDividers = document.querySelectorAll(".ink-spill-divider");
@@ -111,11 +102,9 @@ function updateInkSpills() {
 
   spillDividers.forEach((divider) => {
     const rect = divider.getBoundingClientRect();
-    // Hitung progres posisi tumpahan tinta saat masuk ke layar
     const rawProgress = (viewportH - rect.top) / (viewportH * 0.9);
     const progress = Math.max(0, Math.min(1, rawProgress));
 
-    // Tetesan tinta cair memanjang perlahan dari 0.58x hingga 1.05x
     const scaleY = 0.58 + progress * 0.47;
     divider.style.setProperty("--drip-scale", scaleY.toFixed(3));
   });
@@ -199,7 +188,6 @@ function tryAutoPlay() {
       removeUnlockListeners();
     })
     .catch(() => {
-      // Jika diblokir browser, beri tanda halus bahwa sentuhan pertama akan menyalakan lagu
       setPausedUI("TAP LAYAR // KISAH KELAM");
     });
 }
@@ -211,17 +199,14 @@ function unlockAudioOnFirstTouch() {
 }
 
 if (heroAudio && heroAudioBtn) {
-  // 1. Coba putar otomatis langsung saat web terbuka
   window.addEventListener("load", tryAutoPlay);
   tryAutoPlay();
 
-  // 2. Jika diblokir browser, langsung putar saat layar disentuh di mana saja
   document.addEventListener("touchstart", unlockAudioOnFirstTouch, { passive: true });
   document.addEventListener("touchend", unlockAudioOnFirstTouch, { passive: true });
   document.addEventListener("click", unlockAudioOnFirstTouch);
   document.addEventListener("keydown", unlockAudioOnFirstTouch);
 
-  // 3. Kontrol tombol manual jika pengunjung ingin menjeda lagu
   heroAudioBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (heroAudio.paused) {
@@ -261,28 +246,24 @@ function playGearSound(type) {
     const gain = audioCtx.createGain();
 
     if (type === "guitar") {
-      // Petikan gitar berdistorsi (Sawtooth power note)
       osc.type = "sawtooth";
       osc.frequency.setValueAtTime(110, now);
       osc.frequency.exponentialRampToValueAtTime(164.81, now + 0.08);
       gain.gain.setValueAtTime(0.14, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
     } else if (type === "drum") {
-      // Hentakan bass drum punchy
       osc.type = "sine";
       osc.frequency.setValueAtTime(150, now);
       osc.frequency.exponentialRampToValueAtTime(42, now + 0.18);
       gain.gain.setValueAtTime(0.24, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
     } else if (type === "mic") {
-      // Sinyal cek mic panggung singkat
       osc.type = "triangle";
       osc.frequency.setValueAtTime(520, now);
       osc.frequency.exponentialRampToValueAtTime(780, now + 0.15);
       gain.gain.setValueAtTime(0.09, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
     } else {
-      // Efek putaran vinyl / kaset retro
       osc.type = "square";
       osc.frequency.setValueAtTime(320, now);
       osc.frequency.exponentialRampToValueAtTime(95, now + 0.16);
@@ -302,7 +283,7 @@ function playGearSound(type) {
 gearItems.forEach((item) => {
   item.addEventListener("click", () => {
     item.classList.remove("is-jamming");
-    void item.offsetWidth; // Reset animasi agar bisa diklik berulang kali
+    void item.offsetWidth;
     item.classList.add("is-jamming");
     playGearSound(item.dataset.sound);
 
