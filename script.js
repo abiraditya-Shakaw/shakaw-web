@@ -242,3 +242,95 @@ if (heroAudio && heroAudioBtn) {
     }
   });
 }
+
+// =========================================================
+// 6. PARALLAX & INTERAKSI INSTRUMEN MUSIK (KLIK / TAP)
+// =========================================================
+const gearItems = document.querySelectorAll(".gear-item");
+let audioCtx = null;
+
+function playGearSound(type) {
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    if (type === "guitar") {
+      // Petikan gitar berdistorsi (Sawtooth power note)
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.exponentialRampToValueAtTime(164.81, now + 0.08);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+    } else if (type === "drum") {
+      // Hentakan bass drum punchy
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(150, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.18);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    } else if (type === "mic") {
+      // Sinyal cek mic panggung singkat
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.15);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    } else {
+      // Efek putaran vinyl / kaset retro
+      osc.type = "square";
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.16);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+    }
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.48);
+  } catch (e) {
+    // Abaikan jika browser membatasi Web Audio
+  }
+}
+
+gearItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    item.classList.remove("is-jamming");
+    void item.offsetWidth; // Reset animasi agar bisa diklik berulang kali
+    item.classList.add("is-jamming");
+    playGearSound(item.dataset.sound);
+
+    setTimeout(() => {
+      item.classList.remove("is-jamming");
+    }, 550);
+  });
+});
+
+function updateGearParallax() {
+  const viewportH = window.innerHeight;
+
+  gearItems.forEach((gear, index) => {
+    const rect = gear.parentElement.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < viewportH) {
+      const progress = (viewportH - rect.top) / (viewportH + rect.height);
+      const direction = index % 2 === 0 ? -1 : 1;
+      const moveY = (progress - 0.5) * 65 * direction;
+      gear.style.transform = `translate3d(0, ${moveY.toFixed(1)}px, 0)`;
+    }
+  });
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    window.requestAnimationFrame(updateGearParallax);
+  },
+  { passive: true }
+);
+updateGearParallax();
