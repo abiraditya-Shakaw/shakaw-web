@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head><link rel="icon" type="image/png" href="assets/SHKW LOGO.PNG" />
 <body>
   <!-- Efek tekstur film grain kasar -->
@@ -94,17 +94,55 @@
 
   <!-- Sejarah / Manifesto -->
   <section id="manifesto" class="section theme-ivory">
-<!-- Ornamen Abstrak 01: Pecahan Distorsi & Tinta Darah -->
-    <div class="ambient-art art-shard" aria-hidden="true">
-      <svg viewBox="0 0 300 300" fill="none">
-        <g class="spin-slow">
-          <polygon points="150,15 182,115 285,95 198,162 255,265 150,202 45,265 102,162 15,95 118,115" fill="#0a0a0a" opacity="0.22" />
-          <polygon points="150,35 245,235 55,235" stroke="#dc2626" stroke-width="4" opacity="0.55" />
+<!-- Instrumen 01A (Kanan): Gitar Listrik Berdistorsi -->
+    <div class="ambient-art gear-item pos-right-top" data-sound="guitar" title="Klik / Tap: Distorsi Gitar" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none">
+        <g class="gear-body float-a">
+          <!-- Gelombang Distorsi -->
+          <polyline class="distortion-wave" points="28,118 46,102 58,124 76,96 90,118" stroke="#dc2626" stroke-width="3.5" />
+          <polyline class="distortion-wave" points="168,186 186,164 198,190 218,162 234,184" stroke="#dc2626" stroke-width="3.5" />
+          <!-- Headstock & Tuning Pegs -->
+          <polygon points="196,24 234,42 214,68 184,52" fill="#dc2626" stroke="currentColor" stroke-width="2.5" />
+          <circle cx="212" cy="24" r="3" fill="currentColor" />
+          <circle cx="224" cy="30" r="3" fill="currentColor" />
+          <circle cx="235" cy="36" r="3" fill="currentColor" />
+          <!-- Neck / Fretboard -->
+          <line x1="194" y1="56" x2="122" y2="128" stroke="currentColor" stroke-width="11" />
+          <line x1="194" y1="56" x2="122" y2="128" stroke="#dc2626" stroke-width="3" />
+          <!-- Body Gitar Listrik -->
+          <path d="M126 112 C102 98, 76 112, 72 134 C68 150, 48 152, 38 168 C24 190, 44 222, 74 224 C100 226, 120 206, 124 188 C128 172, 146 168, 156 148 C164 130, 148 118, 126 112 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="3.2" />
+          <!-- Pickup & Bridge -->
+          <rect x="94" y="138" width="24" height="10" rx="2" transform="rotate(45 94 138)" fill="#dc2626" stroke="currentColor" stroke-width="1.8" />
+          <rect x="78" y="154" width="24" height="10" rx="2" transform="rotate(45 78 154)" fill="#dc2626" stroke="currentColor" stroke-width="1.8" />
+          <rect x="62" y="172" width="26" height="8" rx="1" transform="rotate(45 62 172)" fill="currentColor" />
+          <!-- Senar Gitar -->
+          <line x1="198" y1="52" x2="72" y2="178" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <line x1="202" y1="56" x2="76" y2="182" stroke="currentColor" stroke-width="1" opacity="0.7" />
         </g>
-        <g class="pulse-core">
-          <path d="M40,60 L260,240 M250,45 L50,255" stroke="#dc2626" stroke-width="6" stroke-linecap="square" opacity="0.5" />
-          <circle cx="215" cy="85" r="18" fill="#dc2626" opacity="0.45" />
-          <circle cx="85" cy="215" r="11" fill="#0a0a0a" opacity="0.4" />
+      </svg>
+    </div>
+
+    <!-- Instrumen 01B (Kiri): Kaset Pita Klasik -->
+    <div class="ambient-art gear-item pos-left-bottom" data-sound="cassette" title="Klik / Tap: Kaset Pita" aria-hidden="true">
+      <svg viewBox="0 0 240 170" fill="none">
+        <g class="gear-body float-b">
+          <rect x="18" y="22" width="204" height="126" rx="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="3.2" />
+          <rect x="32" y="36" width="176" height="74" rx="4" stroke="#dc2626" stroke-width="2.5" />
+          <!-- Jendela Pita -->
+          <rect x="64" y="54" width="112" height="36" rx="18" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.2" />
+          <!-- Roda Kaset Kiri & Kanan -->
+          <g class="spin-reel-left">
+            <circle cx="86" cy="72" r="13" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="86" cy="72" r="5" fill="#dc2626" />
+          </g>
+          <g class="spin-reel-right">
+            <circle cx="154" cy="72" r="13" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="154" cy="72" r="5" fill="#dc2626" />
+          </g>
+          <!-- Bagian Bawah Kaset -->
+          <polygon points="52,148 66,122 174,122 188,148" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.12" />
+          <circle cx="84" cy="136" r="4" fill="#dc2626" />
+          <circle cx="156" cy="136" r="4" fill="#dc2626" />
         </g>
       </svg>
     </div>
@@ -147,20 +185,46 @@
 
   <!-- Formasi Personel -->
   <section id="personel" class="section">
-<!-- Ornamen Abstrak 02: Pusaran Distorsi & Kilatan Tajam -->
-    <div class="ambient-art art-vortex" aria-hidden="true">
-      <svg viewBox="0 0 300 300" fill="none">
-        <g class="spin-cw">
-          <circle cx="150" cy="150" r="128" stroke="#dc2626" stroke-width="5" stroke-dasharray="48 18 12 18" opacity="0.55" />
-          <polygon points="150,10 165,65 135,65" fill="#dc2626" opacity="0.65" />
-          <polygon points="150,290 165,235 135,235" fill="#dc2626" opacity="0.65" />
+<!-- Instrumen 02A (Kiri): Set Drum Lengkap -->
+    <div class="ambient-art gear-item pos-left-bottom" data-sound="drum" title="Klik / Tap: Hentakan Drum" aria-hidden="true">
+      <svg viewBox="0 0 260 220" fill="none">
+        <g class="gear-body float-b">
+          <!-- Stand Simbal Kiri (Hi-Hat) & Kanan (Crash) -->
+          <line x1="42" y1="68" x2="42" y2="198" stroke="currentColor" stroke-width="3" />
+          <ellipse cx="42" cy="68" rx="28" ry="6" fill="#dc2626" stroke="currentColor" stroke-width="2" />
+          <line x1="216" y1="46" x2="216" y2="198" stroke="currentColor" stroke-width="3" />
+          <ellipse cx="216" cy="46" rx="34" ry="7" transform="rotate(-12 216 46)" fill="#dc2626" stroke="currentColor" stroke-width="2" />
+          <!-- Snare & Floor Tom -->
+          <rect x="54" y="116" width="44" height="24" rx="3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5" />
+          <rect x="162" y="122" width="46" height="52" rx="4" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.5" />
+          <!-- Bass Drum Besar Tengah -->
+          <circle cx="130" cy="148" r="48" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="4" />
+          <circle cx="130" cy="148" r="36" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="10 6" />
+          <circle cx="130" cy="148" r="10" fill="#dc2626" />
+          <!-- Stik Drum Menyilang di Atas -->
+          <line x1="88" y1="24" x2="172" y2="76" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="172" y1="24" x2="88" y2="76" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
         </g>
-        <g class="spin-ccw">
-          <circle cx="150" cy="150" r="92" stroke="#f4f4f5" stroke-width="3" stroke-dasharray="30 22" opacity="0.3" />
-          <polygon points="10,150 65,135 65,165" fill="#f4f4f5" opacity="0.35" />
-          <polygon points="290,150 235,135 235,165" fill="#f4f4f5" opacity="0.35" />
+      </svg>
+    </div>
+
+    <!-- Instrumen 02B (Kanan): Mikrofon Panggung & Gelombang Vokal -->
+    <div class="ambient-art gear-item pos-right-top" data-sound="mic" title="Klik / Tap: Cek Mic Vokal" aria-hidden="true">
+      <svg viewBox="0 0 240 240" fill="none">
+        <g class="gear-body float-a">
+          <!-- Gelombang Suara Vokal -->
+          <path class="distortion-wave" d="M158 34 C178 46, 188 68, 182 90" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" />
+          <path class="distortion-wave" d="M174 20 C202 38, 214 68, 206 100" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+          <!-- Kepala Mic -->
+          <circle cx="136" cy="74" r="28" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="3.2" />
+          <line x1="114" y1="54" x2="156" y2="96" stroke="#dc2626" stroke-width="3.5" />
+          <line x1="118" y1="74" x2="154" y2="74" stroke="currentColor" stroke-width="1.5" />
+          <line x1="136" y1="56" x2="136" y2="92" stroke="currentColor" stroke-width="1.5" />
+          <!-- Gagang Mic -->
+          <polygon points="112,86 126,100 72,164 56,148" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="3" />
+          <!-- Kabel Melingkar -->
+          <path d="M64 156 C36 184, 58 218, 96 208 C134 198, 128 228, 174 222" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
         </g>
-        <polyline class="pulse-core" points="70,175 115,95 145,165 185,75 230,185" stroke="#dc2626" stroke-width="6" opacity="0.6" />
       </svg>
     </div>
     <div class="container">
@@ -249,16 +313,36 @@
 
   <!-- Lagu & Diskografi -->
   <section id="diskografi" class="section theme-ivory">
-<!-- Ornamen Abstrak 03: Ledakan Geometris & Gelombang Suara -->
-    <div class="ambient-art art-distortion" aria-hidden="true">
-      <svg viewBox="0 0 300 300" fill="none">
-        <g class="spin-ccw">
-          <rect x="55" y="55" width="190" height="190" stroke="#0a0a0a" stroke-width="5" opacity="0.26" />
-          <rect x="55" y="55" width="190" height="190" transform="rotate(45 150 150)" stroke="#dc2626" stroke-width="5" opacity="0.52" />
+<!-- Instrumen 03A (Kanan): Piringan Hitam (Vinyl) + Jarum Pemutar -->
+    <div class="ambient-art gear-item pos-right-top" data-sound="vinyl" title="Klik / Tap: Putar Vinyl" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none">
+        <g class="gear-body">
+          <!-- Piringan Hitam Berputar -->
+          <g class="spin-vinyl">
+            <circle cx="122" cy="132" r="102" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="3.5" />
+            <circle cx="122" cy="132" r="82" stroke="currentColor" stroke-width="1.5" stroke-dasharray="28 10" />
+            <circle cx="122" cy="132" r="64" stroke="currentColor" stroke-width="1.5" stroke-dasharray="18 12" />
+            <circle cx="122" cy="132" r="36" fill="#dc2626" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="122" cy="132" r="9" fill="#ebe3d5" stroke="currentColor" stroke-width="2" />
+          </g>
+          <!-- Tonearm / Jarum Pemutar -->
+          <circle cx="222" cy="46" r="14" fill="currentColor" />
+          <polyline points="222,46 210,128 184,158" stroke="#dc2626" stroke-width="5" stroke-linecap="round" />
+          <rect x="176" y="154" width="14" height="8" transform="rotate(-40 176 154)" fill="currentColor" />
         </g>
-        <g class="pulse-core">
-          <circle cx="150" cy="150" r="56" fill="#dc2626" opacity="0.34" />
-          <path d="M20,150 L75,150 L95,85 L120,215 L150,60 L180,230 L205,110 L225,150 L280,150" stroke="#0a0a0a" stroke-width="5" opacity="0.45" />
+      </svg>
+    </div>
+
+    <!-- Instrumen 03B (Kiri): Kaset Pita & Equalizer -->
+    <div class="ambient-art gear-item pos-left-bottom" data-sound="cassette" title="Klik / Tap: Kaset Pita" aria-hidden="true">
+      <svg viewBox="0 0 240 180" fill="none">
+        <g class="gear-body float-a">
+          <rect x="20" y="34" width="200" height="122" rx="10" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="3" />
+          <rect x="64" y="64" width="112" height="34" rx="17" stroke="currentColor" stroke-width="2.2" />
+          <circle cx="86" cy="81" r="11" stroke="#dc2626" stroke-width="3" />
+          <circle cx="154" cy="81" r="11" stroke="#dc2626" stroke-width="3" />
+          <line x1="42" y1="50" x2="198" y2="50" stroke="#dc2626" stroke-width="4" />
+          <polygon points="56,156 70,130 170,130 184,156" stroke="currentColor" stroke-width="2.5" />
         </g>
       </svg>
     </div>
@@ -561,17 +645,28 @@ Kau takkan berharap padaku
 
   <!-- Event yang Akan Datang (Otomatis dari Google Sheets) -->
   <section id="events" class="section">
-<!-- Ornamen Abstrak 04: Goresan Silang Brutal & Energi Punk -->
-    <div class="ambient-art art-slash" aria-hidden="true">
-      <svg viewBox="0 0 300 300" fill="none">
-        <g class="pulse-core">
-          <path d="M25,35 L275,265" stroke="#dc2626" stroke-width="14" opacity="0.48" />
-          <path d="M275,35 L25,265" stroke="#dc2626" stroke-width="14" opacity="0.48" />
-          <polygon points="150,42 232,145 195,252 105,252 68,145" stroke="#f4f4f5" stroke-width="4" fill="#050505" fill-opacity="0.4" opacity="0.42" />
-          <line x1="102" y1="138" x2="136" y2="164" stroke="#dc2626" stroke-width="6" opacity="0.75" />
-          <line x1="198" y1="138" x2="164" y2="164" stroke="#dc2626" stroke-width="6" opacity="0.75" />
+<!-- Instrumen 04A (Kanan): Gitar Listrik & Ampli -->
+    <div class="ambient-art gear-item pos-right-top" data-sound="guitar" title="Klik / Tap: Distorsi Gitar" aria-hidden="true">
+      <svg viewBox="0 0 250 240" fill="none">
+        <g class="gear-body float-a">
+          <line x1="186" y1="48" x2="112" y2="122" stroke="currentColor" stroke-width="10" />
+          <polygon points="188,20 224,38 206,62 178,46" fill="#dc2626" stroke="currentColor" stroke-width="2.5" />
+          <path d="M118 106 C94 94, 70 108, 66 130 C62 146, 44 148, 34 164 C20 186, 40 216, 70 218 C96 220, 114 200, 118 182 C122 166, 140 162, 150 142 C158 124, 140 112, 118 106 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="3.2" />
+          <rect x="86" y="136" width="24" height="10" transform="rotate(45 86 136)" fill="#dc2626" />
+          <polyline class="distortion-wave" points="148,186 168,166 182,192 204,164 222,188" stroke="#dc2626" stroke-width="3.5" />
         </g>
-        <circle class="spin-slow" cx="150" cy="150" r="134" stroke="#f4f4f5" stroke-width="2.5" stroke-dasharray="16 24" opacity="0.3" />
+      </svg>
+    </div>
+
+    <!-- Instrumen 04B (Kiri): Mikrofon Panggung -->
+    <div class="ambient-art gear-item pos-left-bottom" data-sound="mic" title="Klik / Tap: Cek Mic" aria-hidden="true">
+      <svg viewBox="0 0 220 220" fill="none">
+        <g class="gear-body float-b">
+          <circle cx="128" cy="68" r="26" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="3" />
+          <line x1="108" y1="50" x2="146" y2="88" stroke="#dc2626" stroke-width="3.5" />
+          <polygon points="104,80 118,94 66,154 50,138" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="3" />
+          <path d="M58 146 C34 172, 54 202, 90 194 C124 186, 120 212, 162 206" stroke="#dc2626" stroke-width="3" />
+        </g>
       </svg>
     </div>
     <div class="container">
